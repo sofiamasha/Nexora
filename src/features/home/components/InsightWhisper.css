@@ -1,0 +1,14 @@
+.insight-whisper {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  max-width: 400px;
+  line-height: var(--leading-relaxed);
+  font-style: italic;
+  padding: var(--space-3) var(--space-6);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+}

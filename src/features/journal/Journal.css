@@ -1,0 +1,261 @@
+.journal {
+  max-width: var(--width-content-md);
+  margin: 0 auto;
+  animation: fadeInUp var(--duration-slow) var(--ease-out-expo) both;
+}
+
+.journal__header {
+  margin-bottom: var(--space-8);
+}
+
+.journal__title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--space-2);
+}
+
+.journal__subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.journal__date {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: var(--space-1);
+}
+
+/* ── Mood Selector ── */
+.journal__section {
+  margin-bottom: var(--space-8);
+}
+
+.journal__section-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--text-tertiary);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.journal__mood-grid {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.journal__mood-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-spring),
+    box-shadow var(--duration-fast) var(--ease-out-expo);
+}
+
+.journal__mood-option:hover {
+  background: var(--glass-bg-elevated);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.journal__mood-option--selected {
+  border-color: var(--primary-500);
+  background: rgba(var(--primary-rgb), 0.08);
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.journal__mood-orb {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.journal__mood-option:hover .journal__mood-orb {
+  transform: scale(1.1);
+}
+
+.journal__mood-option--selected .journal__mood-orb {
+  transform: scale(1.15);
+}
+
+.journal__mood-label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Slider ── */
+.journal__slider-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.journal__slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.journal__slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.journal__slider-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.journal__slider-value {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--primary-500);
+}
+
+.journal__range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
+  outline: none;
+  cursor: pointer;
+}
+
+.journal__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-500);
+  box-shadow: var(--shadow-sm), 0 0 0 4px rgba(var(--primary-rgb), 0.15);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.journal__range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.journal__range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-500);
+  border: none;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+/* ── Notes ── */
+.journal__notes-area {
+  width: 100%;
+  min-height: 120px;
+  padding: var(--space-4) var(--space-5);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: var(--leading-relaxed);
+  resize: vertical;
+  transition:
+    border-color var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo);
+}
+
+.journal__notes-area::placeholder {
+  color: var(--text-tertiary);
+}
+
+.journal__notes-area:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+}
+
+/* ── Save button ── */
+.journal__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-4);
+}
+
+/* ── Pattern Insight ── */
+.journal__insight {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: rgba(var(--primary-rgb), 0.04);
+  border: 1px solid rgba(var(--primary-rgb), 0.08);
+  border-radius: var(--radius-xl);
+  margin-top: var(--space-8);
+}
+
+.journal__insight-icon {
+  color: var(--module-journal);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.journal__insight-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* ── Saved indicator ── */
+.journal__saved {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-success);
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 600px) {
+  .journal__mood-grid {
+    flex-wrap: wrap;
+  }
+
+  .journal__mood-option {
+    min-width: calc(50% - var(--space-2));
+    flex: unset;
+  }
+
+  .journal__slider-group {
+    grid-template-columns: 1fr;
+  }
+
+  .journal__title {
+    font-size: var(--text-2xl);
+  }
+}

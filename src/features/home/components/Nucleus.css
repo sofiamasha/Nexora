@@ -1,0 +1,240 @@
+.nucleus {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 220px;
+  /* GPU acceleration for smooth animation */
+  will-change: transform;
+}
+
+/* ── Core sphere ── */
+.nucleus__core {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 35%,
+    hsl(250, 60%, 72%) 0%,
+    hsl(270, 50%, 55%) 50%,
+    hsl(240, 45%, 42%) 100%
+  );
+  animation: nucleusBreathe var(--breathe-duration) var(--ease-in-out-soft) infinite;
+  z-index: 2;
+  /* Prevents flicker during animation */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ── Inner light (gives depth/3D feel) ── */
+.nucleus__core::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.1) 40%,
+    transparent 65%
+  );
+  z-index: 3;
+}
+
+/* ── Specular reflection ── */
+.nucleus__core::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 22%;
+  width: 24%;
+  height: 16%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  filter: blur(5px);
+  z-index: 4;
+}
+
+/* ── Outer glow — primary ── */
+.nucleus__glow {
+  position: absolute;
+  inset: -35px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--nucleus-glow) 0%,
+    transparent 70%
+  );
+  animation: nucleusBreathe var(--breathe-duration) var(--ease-in-out-soft) infinite;
+  animation-delay: -0.3s;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── Outer glow — ambient (softer, larger) ── */
+.nucleus__glow-outer {
+  position: absolute;
+  inset: -70px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--nucleus-glow) 0%,
+    transparent 55%
+  );
+  opacity: 0.35;
+  animation: nucleusBreathe calc(var(--breathe-duration) * 1.4) var(--ease-in-out-soft) infinite;
+  animation-delay: -1s;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Orbital rings ── */
+.nucleus__ring {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  border: 1px solid var(--nucleus-orbit);
+  animation: nucleusSpin 35s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.nucleus__ring--secondary {
+  inset: -38px;
+  border-color: rgba(var(--primary-rgb), 0.10);
+  animation-duration: 50s;
+  animation-direction: reverse;
+}
+
+.nucleus__ring--tertiary {
+  inset: -60px;
+  border-color: rgba(var(--primary-rgb), 0.05);
+  animation-duration: 70s;
+}
+
+/* ── Orbital particles ── */
+.nucleus__particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  z-index: 3;
+  margin: -3.5px 0 0 -3.5px;
+  animation: nucleusOrbit var(--particle-speed, 22s) linear infinite;
+  pointer-events: none;
+}
+
+.nucleus__particle::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: inherit;
+  filter: blur(4px);
+  opacity: 0.5;
+}
+
+/* ── State: balanced (lavanda/azul — tudo em dia) ── */
+.nucleus--balanced .nucleus__core {
+  background: radial-gradient(
+    circle at 40% 35%,
+    hsl(250, 60%, 72%) 0%,
+    hsl(270, 50%, 55%) 50%,
+    hsl(240, 45%, 42%) 100%
+  );
+}
+
+/* ── State: attention (âmbar — atenção necessária) ── */
+.nucleus--attention .nucleus__core {
+  background: radial-gradient(
+    circle at 40% 35%,
+    hsl(40, 85%, 68%) 0%,
+    hsl(30, 75%, 55%) 50%,
+    hsl(20, 65%, 42%) 100%
+  );
+}
+
+/* ── State: resting (índigo profundo — descanso) ── */
+.nucleus--resting .nucleus__core {
+  background: radial-gradient(
+    circle at 40% 35%,
+    hsl(250, 45%, 52%) 0%,
+    hsl(260, 38%, 38%) 50%,
+    hsl(255, 32%, 28%) 100%
+  );
+  animation-duration: calc(var(--breathe-duration) * 1.6);
+}
+
+/* ── Keyframes — Scoped to avoid collisions ── */
+@keyframes nucleusBreathe {
+  0%, 100% {
+    transform: scale(0.97) translateZ(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.03) translateZ(0);
+    opacity: 1;
+  }
+}
+
+@keyframes nucleusSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nucleusOrbit {
+  from {
+    transform: rotate(0deg) translateX(var(--particle-orbit, 85px)) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(var(--particle-orbit, 85px)) rotate(-360deg);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .nucleus {
+    width: 180px;
+    height: 180px;
+  }
+
+  .nucleus__core {
+    width: 100px;
+    height: 100px;
+  }
+
+  .nucleus__glow { inset: -25px; }
+  .nucleus__glow-outer { inset: -50px; }
+  .nucleus__ring { inset: -10px; }
+  .nucleus__ring--secondary { inset: -28px; }
+  .nucleus__ring--tertiary { inset: -45px; }
+}
+
+@media (max-width: 480px) {
+  .nucleus {
+    width: 150px;
+    height: 150px;
+  }
+
+  .nucleus__core {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .nucleus__core,
+  .nucleus__glow,
+  .nucleus__glow-outer,
+  .nucleus__ring,
+  .nucleus__ring--secondary,
+  .nucleus__ring--tertiary,
+  .nucleus__particle {
+    animation: none;
+  }
+}

@@ -1,0 +1,19 @@
+/* ============================================================
+   LEARNING OS — ELEVATION TOKENS
+   Sombras em camadas — profundidade e dimensão
+   Valores definidos nos temas (colors.css) via --shadow-*
+   Este arquivo define classes utilitárias de elevação
+   ============================================================ */
+
+:root {
+  /* ── Z-Index Scale ── */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sidebar: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-tooltip: 600;
+  --z-toast: 700;
+  --z-maximum: 999;
+}

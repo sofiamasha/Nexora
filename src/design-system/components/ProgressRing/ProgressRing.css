@@ -1,0 +1,64 @@
+.los-progress-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.los-progress-ring__svg {
+  transform: rotate(-90deg);
+}
+
+.los-progress-ring__bg {
+  fill: none;
+  stroke: var(--border-subtle);
+  transition: stroke var(--theme-transition);
+}
+
+.los-progress-ring__fill {
+  fill: none;
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset var(--duration-scenic) var(--ease-out-expo),
+    stroke var(--theme-transition);
+}
+
+.los-progress-ring__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.los-progress-ring__value {
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.los-progress-ring__caption {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: var(--space-1);
+}
+
+/* ── Sizes ── */
+.los-progress-ring--sm .los-progress-ring__value {
+  font-size: var(--text-xs);
+}
+
+.los-progress-ring--md .los-progress-ring__value {
+  font-size: var(--text-base);
+}
+
+.los-progress-ring--lg .los-progress-ring__value {
+  font-size: var(--text-xl);
+}
+
+/* ── Glow effect ── */
+.los-progress-ring--glow .los-progress-ring__fill {
+  filter: drop-shadow(0 0 6px currentColor);
+}

@@ -1,0 +1,63 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-layout__content {
+  flex: 1;
+  margin-left: var(--width-sidebar);
+  padding: var(--space-8) var(--space-10);
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
+  transition: margin-left var(--duration-normal) var(--ease-out-expo);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .app-layout__content {
+    margin-left: 0;
+    padding: var(--space-6) var(--space-4);
+    padding-bottom: calc(64px + var(--space-6)); /* space for bottom nav */
+  }
+}
+
+@media (min-width: 1400px) {
+  .app-layout__content {
+    padding: var(--space-10) var(--space-16);
+  }
+}
+
+/* ── Focus Layout (immersive) ── */
+.focus-layout {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  background: var(--bg-app);
+  position: relative;
+  overflow: hidden;
+}
+
+.focus-layout::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    var(--bg-app) 70%
+  );
+  pointer-events: none;
+}
+
+.focus-layout__exit {
+  position: absolute;
+  top: var(--space-6);
+  left: var(--space-6);
+  z-index: 10;
+}

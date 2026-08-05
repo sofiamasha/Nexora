@@ -1,0 +1,223 @@
+/* ============================================================
+   LEARNING OS — COLOR TOKENS
+   Paleta cromática adaptativa (manhã/noite)
+   Baseada em princípios de ergonomia visual e conforto prolongado
+   ============================================================ */
+
+:root {
+  /* ── Transition for theme switching ── */
+  --theme-transition: 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Neutral Scale ── */
+  --neutral-0: #ffffff;
+  --neutral-50: #fafaf9;
+  --neutral-100: #f5f4f2;
+  --neutral-150: #eeedeb;
+  --neutral-200: #e5e4e1;
+  --neutral-300: #d4d3d0;
+  --neutral-400: #a8a7a4;
+  --neutral-500: #7c7b78;
+  --neutral-600: #56554f;
+  --neutral-700: #3d3c38;
+  --neutral-800: #282723;
+  --neutral-850: #1e1d1a;
+  --neutral-900: #141310;
+  --neutral-950: #0d0c0a;
+}
+
+/* ============================================================
+   MORNING THEME (06:00 – 17:59)
+   Clara, suave, energizante sem cansar
+   ============================================================ */
+[data-time="morning"] {
+  /* ── Backgrounds ── */
+  --bg-app: #F8F6F3;
+  --bg-surface: rgba(255, 255, 255, 0.7);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.85);
+  --bg-surface-sunken: #F0EEEB;
+  --bg-overlay: rgba(20, 19, 16, 0.4);
+  --bg-hover: rgba(0, 0, 0, 0.03);
+  --bg-active: rgba(0, 0, 0, 0.06);
+
+  /* ── Primary: Índigo suave — estimula foco ── */
+  --primary-50: hsl(235, 45%, 96%);
+  --primary-100: hsl(235, 45%, 92%);
+  --primary-200: hsl(235, 45%, 82%);
+  --primary-300: hsl(235, 45%, 72%);
+  --primary-400: hsl(235, 45%, 62%);
+  --primary-500: hsl(235, 45%, 55%);
+  --primary-600: hsl(235, 45%, 48%);
+  --primary-700: hsl(235, 45%, 40%);
+  --primary-rgb: 89, 83, 165;
+
+  /* ── Secondary: Âmbar sutil — calor e energia ── */
+  --secondary-50: hsl(35, 85%, 96%);
+  --secondary-100: hsl(35, 85%, 90%);
+  --secondary-200: hsl(35, 85%, 80%);
+  --secondary-300: hsl(35, 85%, 70%);
+  --secondary-400: hsl(35, 85%, 60%);
+  --secondary-500: hsl(35, 85%, 52%);
+  --secondary-rgb: 219, 165, 36;
+
+  /* ── Accent: Verde-salvia — crescimento, calma ── */
+  --accent-50: hsl(150, 30%, 95%);
+  --accent-100: hsl(150, 30%, 88%);
+  --accent-200: hsl(150, 30%, 75%);
+  --accent-300: hsl(150, 30%, 60%);
+  --accent-400: hsl(150, 30%, 48%);
+  --accent-500: hsl(150, 30%, 40%);
+  --accent-rgb: 72, 133, 104;
+
+  /* ── Semantic ── */
+  --color-success: hsl(150, 45%, 42%);
+  --color-warning: hsl(40, 90%, 52%);
+  --color-danger: hsl(0, 65%, 55%);
+  --color-info: hsl(210, 55%, 55%);
+
+  /* ── Text ── */
+  --text-primary: hsl(220, 15%, 18%);
+  --text-secondary: hsl(220, 10%, 42%);
+  --text-tertiary: hsl(220, 8%, 58%);
+  --text-inverse: hsl(220, 15%, 96%);
+  --text-on-primary: #ffffff;
+
+  /* ── Borders ── */
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.18);
+
+  /* ── Glassmorphism ── */
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-blur: 20px;
+
+  /* ── Shadows (suaves, quentes) ── */
+  --shadow-color: 30, 20%, 20%;
+  --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / 0.04);
+  --shadow-sm: 0 2px 8px hsl(var(--shadow-color) / 0.06);
+  --shadow-md: 0 4px 16px hsl(var(--shadow-color) / 0.08);
+  --shadow-lg: 0 8px 32px hsl(var(--shadow-color) / 0.10);
+  --shadow-xl: 0 16px 48px hsl(var(--shadow-color) / 0.12);
+  --shadow-glow-primary: 0 0 40px rgba(var(--primary-rgb), 0.12);
+  --shadow-glow-secondary: 0 0 40px rgba(var(--secondary-rgb), 0.12);
+
+  /* ── Soft UI (neumorphism sutil) ── */
+  --soft-light: -4px -4px 10px rgba(255, 255, 255, 0.8);
+  --soft-dark: 4px 4px 10px rgba(0, 0, 0, 0.06);
+
+  /* ── Module identity colors ── */
+  --module-home: hsl(235, 45%, 55%);
+  --module-strategy: hsl(270, 50%, 58%);
+  --module-journal: hsl(35, 85%, 55%);
+  --module-focus: hsl(200, 60%, 50%);
+  --module-learning: hsl(150, 40%, 45%);
+  --module-calendar: hsl(350, 55%, 55%);
+  --module-planner: hsl(315, 45%, 52%);
+  --module-radar: hsl(180, 50%, 42%);
+  --module-grades: hsl(25, 70%, 52%);
+
+  /* ── Nucleus ── */
+  --nucleus-core: radial-gradient(circle, hsl(235, 50%, 65%), hsl(270, 45%, 55%));
+  --nucleus-glow: rgba(var(--primary-rgb), 0.15);
+  --nucleus-orbit: rgba(var(--primary-rgb), 0.3);
+}
+
+/* ============================================================
+   NIGHT THEME (18:00 – 05:59)
+   Escura, quente, confortável, silenciosa
+   ============================================================ */
+[data-time="night"] {
+  /* ── Backgrounds ── */
+  --bg-app: #0D1117;
+  --bg-surface: rgba(255, 255, 255, 0.04);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.07);
+  --bg-surface-sunken: #080B10;
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+  --bg-hover: rgba(255, 255, 255, 0.04);
+  --bg-active: rgba(255, 255, 255, 0.08);
+
+  /* ── Primary: Lavanda luminosa ── */
+  --primary-50: hsl(250, 40%, 18%);
+  --primary-100: hsl(250, 45%, 25%);
+  --primary-200: hsl(250, 50%, 35%);
+  --primary-300: hsl(250, 55%, 50%);
+  --primary-400: hsl(250, 60%, 62%);
+  --primary-500: hsl(250, 65%, 72%);
+  --primary-600: hsl(250, 70%, 80%);
+  --primary-700: hsl(250, 75%, 88%);
+  --primary-rgb: 155, 128, 225;
+
+  /* ── Secondary: Âmbar quente ── */
+  --secondary-50: hsl(30, 50%, 14%);
+  --secondary-100: hsl(30, 55%, 22%);
+  --secondary-200: hsl(30, 60%, 35%);
+  --secondary-300: hsl(30, 70%, 48%);
+  --secondary-400: hsl(30, 75%, 58%);
+  --secondary-500: hsl(30, 80%, 65%);
+  --secondary-600: hsl(30, 85%, 75%);
+  --secondary-rgb: 230, 170, 90;
+
+  /* ── Accent: Verde-esmeralda suave ── */
+  --accent-50: hsl(155, 25%, 12%);
+  --accent-100: hsl(155, 30%, 20%);
+  --accent-200: hsl(155, 35%, 32%);
+  --accent-300: hsl(155, 40%, 48%);
+  --accent-400: hsl(155, 45%, 58%);
+  --accent-500: hsl(155, 50%, 68%);
+  --accent-rgb: 100, 200, 155;
+
+  /* ── Semantic ── */
+  --color-success: hsl(155, 50%, 52%);
+  --color-warning: hsl(40, 85%, 62%);
+  --color-danger: hsl(0, 60%, 62%);
+  --color-info: hsl(210, 60%, 65%);
+
+  /* ── Text ── */
+  --text-primary: hsl(220, 15%, 88%);
+  --text-secondary: hsl(220, 10%, 60%);
+  --text-tertiary: hsl(220, 8%, 42%);
+  --text-inverse: hsl(220, 15%, 12%);
+  --text-on-primary: hsl(250, 20%, 12%);
+
+  /* ── Borders ── */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* ── Glassmorphism ── */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 24px;
+
+  /* ── Shadows (profundas, frias) ── */
+  --shadow-color: 220, 40%, 4%;
+  --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / 0.20);
+  --shadow-sm: 0 2px 8px hsl(var(--shadow-color) / 0.30);
+  --shadow-md: 0 4px 16px hsl(var(--shadow-color) / 0.35);
+  --shadow-lg: 0 8px 32px hsl(var(--shadow-color) / 0.40);
+  --shadow-xl: 0 16px 48px hsl(var(--shadow-color) / 0.50);
+  --shadow-glow-primary: 0 0 50px rgba(var(--primary-rgb), 0.15);
+  --shadow-glow-secondary: 0 0 50px rgba(var(--secondary-rgb), 0.10);
+
+  /* ── Soft UI ── */
+  --soft-light: -4px -4px 10px rgba(255, 255, 255, 0.03);
+  --soft-dark: 4px 4px 10px rgba(0, 0, 0, 0.40);
+
+  /* ── Module identity colors ── */
+  --module-home: hsl(250, 65%, 72%);
+  --module-strategy: hsl(280, 55%, 68%);
+  --module-journal: hsl(30, 80%, 65%);
+  --module-focus: hsl(200, 55%, 60%);
+  --module-learning: hsl(155, 45%, 55%);
+  --module-calendar: hsl(350, 50%, 62%);
+  --module-planner: hsl(315, 50%, 62%);
+  --module-radar: hsl(180, 45%, 55%);
+  --module-grades: hsl(25, 65%, 60%);
+
+  /* ── Nucleus ── */
+  --nucleus-core: radial-gradient(circle, hsl(250, 65%, 72%), hsl(280, 50%, 55%));
+  --nucleus-glow: rgba(var(--primary-rgb), 0.20);
+  --nucleus-orbit: rgba(var(--primary-rgb), 0.4);
+}

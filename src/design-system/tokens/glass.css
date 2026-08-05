@@ -1,0 +1,10 @@
+/* ============================================================
+   LEARNING OS — GLASS TOKENS
+   Glassmorphism leve — profundidade sem peso
+   Valores base definidos nos temas (colors.css)
+   Este arquivo define mixins/utilitários de glass
+   ============================================================ */
+
+/* ── Nota: As variáveis --glass-* são definidas em colors.css
+   dentro de cada tema (morning/night). Aqui ficam apenas
+   utilitários opcionais que podem ser usados em componentes ── */
