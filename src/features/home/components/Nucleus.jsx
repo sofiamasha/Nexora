@@ -6,13 +6,7 @@ import './Nucleus.css';
 
 /**
  * Nucleus — O elemento visual central do Learning OS.
- * Uma esfera translúcida com profundidade 3D que "respira"
- * e reflete o estado do estudante.
- *
- * Estados:
- * - balanced: tudo em dia (lavanda/índigo)
- * - attention: atenção necessária (âmbar)
- * - resting: descanso detectado (índigo profundo, pulso mais lento)
+ * Efeito WebGL-like premium usando CSS puro.
  */
 export function Nucleus() {
   const sessions = useStudyStore((s) => s.sessions);
@@ -32,64 +26,61 @@ export function Nucleus() {
     return 'balanced';
   }, [sessions, entries]);
 
-  // Generate orbital particles from user's registered subjects
+  // Generate particles based on subjects
   const particles = useMemo(() => {
-    const moduleColors = [
-      'var(--module-strategy)',
-      'var(--module-journal)',
-      'var(--module-focus)',
-      'var(--module-learning)',
+    const baseColors = [
+      'var(--primary-500)', 'var(--secondary-500)', 'var(--accent-500)',
+      '#FF7E67', '#A06CD5'
     ];
+    
+    const colorsToUse = subjects.length > 0 
+      ? subjects.map(s => s.color || baseColors[0]) 
+      : baseColors;
 
-    const subjectColors = subjects.length > 0
-      ? subjects.slice(0, 5).map((s) => s.color || moduleColors[0])
-      : moduleColors;
-
-    return subjectColors.map((color, i) => ({
+    return colorsToUse.slice(0, 5).map((color, i) => ({
       id: i,
       color,
-      speed: `${20 + i * 5}s`,
-      orbit: `${75 + i * 18}px`,
-      delay: `${-i * 3.5}s`,
+      delay: `${-(i * 2.5)}s`,
+      orbitSize: `${160 + (i * 20)}px`,
+      speed: `${15 + (i * 3)}s`
     }));
   }, [subjects]);
 
   return (
-    <div
-      className={`nucleus nucleus--${state}`}
-      role="img"
-      aria-label={`Estado de aprendizagem: ${
-        state === 'balanced' ? 'tudo em dia' :
-        state === 'attention' ? 'atenção necessária' :
-        'em descanso'
-      }`}
-    >
-      {/* Ambient glow layers */}
-      <div className="nucleus__glow-outer" aria-hidden="true" />
-      <div className="nucleus__glow" aria-hidden="true" />
+    <div className={`nucleus nucleus--${state}`}>
+      {/* Ambiente Glow */}
+      <div className="nucleus__ambient-glow" />
+      
+      {/* Núcleo de Cristal (Glassmorphism sphere) */}
+      <div className="nucleus__crystal">
+        <div className="nucleus__crystal-highlight" />
+        <div className="nucleus__crystal-core" />
+      </div>
 
-      {/* Orbital rings */}
-      <div className="nucleus__ring" aria-hidden="true" />
-      <div className="nucleus__ring nucleus__ring--secondary" aria-hidden="true" />
-      <div className="nucleus__ring nucleus__ring--tertiary" aria-hidden="true" />
+      {/* Anéis Orbitais 3D */}
+      <div className="nucleus__orbit-ring nucleus__orbit-ring--1" />
+      <div className="nucleus__orbit-ring nucleus__orbit-ring--2" />
+      <div className="nucleus__orbit-ring nucleus__orbit-ring--3" />
 
-      {/* Orbital particles — represent active subjects */}
-      {particles.map(p => (
-        <div
-          key={p.id}
-          className="nucleus__particle"
-          aria-hidden="true"
-          style={{
-            background: p.color,
-            '--particle-speed': p.speed,
-            '--particle-orbit': p.orbit,
-            animationDelay: p.delay,
-          }}
-        />
-      ))}
-
-      {/* Core sphere */}
-      <div className="nucleus__core" aria-hidden="true" />
+      {/* Partículas flutuantes em órbita */}
+      <div className="nucleus__particles-container">
+        {particles.map(p => (
+          <div 
+            key={p.id}
+            className="nucleus__particle-orbit"
+            style={{ 
+              '--orbit-size': p.orbitSize,
+              '--orbit-speed': p.speed,
+              animationDelay: p.delay
+            }}
+          >
+            <div 
+              className="nucleus__particle" 
+              style={{ background: p.color, boxShadow: `0 0 12px ${p.color}` }}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

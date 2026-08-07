@@ -1,0 +1,72 @@
+/* ============================================================
+   LEARNING OS — MICRO-INTERACTIONS
+   Classes utilitárias para interações premium e refinadas
+   ============================================================ */
+
+/* ── Hover Lift ── */
+.hover-lift {
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+              box-shadow var(--duration-fast) var(--ease-out-expo);
+  will-change: transform, box-shadow;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.hover-lift:active {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+  transition-duration: var(--duration-instant);
+}
+
+/* ── Press Scale ── */
+.press-scale {
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+  will-change: transform;
+}
+
+.press-scale:active {
+  transform: scale(0.96);
+  transition-duration: var(--duration-instant);
+}
+
+/* ── Glow Reveal ── */
+.glow-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-reveal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: left 0.7s var(--ease-out-quart);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.glow-reveal:hover::before {
+  left: 150%;
+}
+
+/* ── Soft Pulse ── */
+.soft-pulse {
+  animation: pulse 2s infinite;
+}
+
+/* ── Fade Slide In ── */
+.fade-slide-in {
+  animation: fadeInUp var(--duration-normal) var(--ease-out-expo) forwards;
+}

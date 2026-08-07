@@ -10,6 +10,8 @@ export const useFocusStore = create(
       // ── Current Session ──
       isActive: false,
       currentSubjectId: null,
+      goal: '',             // Objetivo da sessão atual
+      notes: '',            // Anotações da sessão atual
       startTime: null,
       elapsed: 0,          // seconds
       pauseCount: 0,
@@ -27,9 +29,14 @@ export const useFocusStore = create(
       isBreak: false,
 
       // ── Actions ──
-      startSession: (subjectId) => set({
+      setGoal: (goal) => set({ goal }),
+      setNotes: (notes) => set({ notes }),
+
+      startSession: (subjectId, goal = '') => set({
         isActive: true,
         currentSubjectId: subjectId,
+        goal,
+        notes: '',
         startTime: Date.now(),
         elapsed: 0,
         pauseCount: 0,
@@ -78,6 +85,8 @@ export const useFocusStore = create(
         const state = get();
         const sessionData = {
           subjectId: state.currentSubjectId,
+          goal: state.goal,
+          notes: state.notes,
           startedAt: state.startTime ? new Date(state.startTime).toISOString() : null,
           endedAt: new Date().toISOString(),
           duration: state.elapsed,
@@ -93,6 +102,8 @@ export const useFocusStore = create(
         set({
           isActive: false,
           currentSubjectId: null,
+          goal: '',
+          notes: '',
           startTime: null,
           elapsed: 0,
           isPaused: false,

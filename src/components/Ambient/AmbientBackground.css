@@ -1,0 +1,117 @@
+/* ============================================================
+   AMBIENT BACKGROUND
+   Fundo dinâmico com gradientes flutuantes e noise sutil
+   ============================================================ */
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg-app);
+  transition: background-color var(--theme-transition);
+}
+
+/* ── Noise Texture ── */
+.ambient-bg__noise {
+  position: absolute;
+  inset: -50%; /* Allow room for subtle movement */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+[data-time="night"] .ambient-bg__noise {
+  opacity: 0.04;
+  mix-blend-mode: soft-light;
+}
+
+/* ── Animated Blobs ── */
+.ambient-bg__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.4;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+  transition: background-color var(--theme-transition);
+}
+
+.ambient-bg__blob--primary {
+  top: -10%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle at center, rgba(var(--primary-rgb), 0.15) 0%, transparent 70%);
+  animation-name: floatPrimary;
+  animation-duration: 25s;
+}
+
+.ambient-bg__blob--secondary {
+  bottom: -20%;
+  left: -10%;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(circle at center, rgba(var(--secondary-rgb), 0.12) 0%, transparent 70%);
+  animation-name: floatSecondary;
+  animation-duration: 30s;
+  animation-delay: -5s;
+}
+
+.ambient-bg__blob--accent {
+  top: 40%;
+  left: 20%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle at center, rgba(var(--accent-rgb), 0.1) 0%, transparent 70%);
+  animation-name: floatAccent;
+  animation-duration: 20s;
+  animation-delay: -10s;
+}
+
+/* ── Animations ── */
+@keyframes floatPrimary {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  50% { transform: translate(-5%, 5%) scale(1.1); opacity: 0.5; }
+  100% { transform: translate(2%, -3%) scale(0.95); opacity: 0.4; }
+}
+
+@keyframes floatSecondary {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  50% { transform: translate(6%, -8%) scale(1.05); opacity: 0.4; }
+  100% { transform: translate(-4%, 4%) scale(1); opacity: 0.3; }
+}
+
+@keyframes floatAccent {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+  50% { transform: translate(8%, 8%) scale(1.2); opacity: 0.3; }
+  100% { transform: translate(-5%, -5%) scale(0.9); opacity: 0.2; }
+}
+
+/* ── Particles (Night only) ── */
+.ambient-bg__particles {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 100%, transparent),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 100%, transparent),
+    radial-gradient(1px 1px at 80% 40%, rgba(255,255,255,0.2) 100%, transparent),
+    radial-gradient(2px 2px at 90% 80%, rgba(255,255,255,0.5) 100%, transparent);
+  background-size: 200px 200px;
+  opacity: 0;
+  transition: opacity var(--theme-transition);
+  animation: shimmer var(--duration-theme) infinite alternate;
+}
+
+[data-time="night"] .ambient-bg__particles {
+  opacity: 1;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0 0; }
+  100% { background-position: -20px 20px; }
+}

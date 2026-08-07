@@ -9,6 +9,7 @@
 @import './tokens/elevation.css';
 @import './tokens/motion.css';
 @import './tokens/glass.css';
+@import './tokens/microInteractions.css';
 
 /* ── Reset ── */
 *,
@@ -33,12 +34,10 @@ body {
   font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
   color: var(--text-primary);
-  background-color: var(--bg-app);
+  background-color: transparent; /* Handled by AmbientBackground */
   overflow-x: hidden;
   min-height: 100vh;
-  transition:
-    background-color var(--theme-transition),
-    color var(--theme-transition);
+  transition: color var(--theme-transition);
 }
 
 #root {

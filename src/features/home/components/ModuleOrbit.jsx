@@ -1,103 +1,66 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
-  Brain, BookHeart, Target, GraduationCap
+  Brain, BookHeart, GraduationCap, Calendar,
+  Activity, CalendarDays, Target, User
 } from 'lucide-react';
-import { Card } from '../../../design-system/components/Card/Card';
 import './ModuleOrbit.css';
 
 const modules = [
-  {
-    path: '/strategy',
-    icon: Brain,
-    label: 'Estratégia',
-    description: 'Plano de estudos inteligente',
-    color: 'var(--module-strategy)',
-    glowRgb: '155, 100, 200',
-  },
-  {
-    path: '/journal',
-    icon: BookHeart,
-    label: 'Diário',
-    description: 'Registros de humor e energia',
-    color: 'var(--module-journal)',
-    glowRgb: '219, 165, 36',
-  },
-  {
-    path: '/focus',
-    icon: Target,
-    label: 'Sessão de Foco',
-    description: 'Ambiente de estudo imersivo',
-    color: 'var(--module-focus)',
-    glowRgb: '80, 150, 200',
-  },
-  {
-    path: '/learning',
-    icon: GraduationCap,
-    label: 'Aprendizagem',
-    description: 'Matérias e progresso',
-    color: 'var(--module-learning)',
-    glowRgb: '72, 133, 104',
-  },
+  { path: '/strategy', icon: Brain, label: 'Estratégia', color: '#8B5CF6', angle: 0 },
+  { path: '/journal', icon: BookHeart, label: 'Diário', color: '#EC4899', angle: 45 },
+  { path: '/learning', icon: GraduationCap, label: 'Aprendizagem', color: '#10B981', angle: 90 },
+  { path: '/calendar', icon: Calendar, label: 'Calendário', color: '#3B82F6', angle: 135 },
+  { path: '/graduation', icon: Activity, label: 'Graduação', color: '#F59E0B', angle: 180 },
+  { path: '/planner', icon: CalendarDays, label: 'Planner', color: '#6366F1', angle: 225 },
+  { path: '/radar', icon: Target, label: 'Radar', color: '#EF4444', angle: 270 },
+  { path: '/profile', icon: User, label: 'Perfil', color: '#06B6D4', angle: 315 },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.3,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
-
 /**
- * ModuleOrbit — Módulos dispostos ao redor do Nucleus.
+ * ModuleOrbit — Órbita Planetária Serena & Calma.
+ * Entra com rotação suave, desacelera naturalmente e mantém apenas um leve respiro.
  */
 export function ModuleOrbit() {
   const navigate = useNavigate();
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <motion.div
-      className="module-orbit"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
+    <div
+      className={`module-orbit-space ${isHovered ? 'hovered' : ''}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      {modules.map(({ path, icon: Icon, label, description, color, glowRgb }) => (
-        <motion.div key={path} variants={itemVariants}>
-          <Card
-            variant="glass"
-            interactive
-            glow
-            glowColor={glowRgb}
-            padding="compact"
-            className="module-orbit__card"
-            onClick={() => navigate(path)}
+      {/* 3D Track Rings */}
+      <svg className="module-orbit-tracks" viewBox="0 0 500 500">
+        <ellipse cx="250" cy="250" rx="220" ry="220" className="orbit-track orbit-track--outer" />
+        <ellipse cx="250" cy="250" rx="160" ry="160" className="orbit-track orbit-track--inner" />
+      </svg>
+
+      {/* Serenely Animated Planetary Ring */}
+      <div className="module-orbit-ring">
+        {modules.map(({ path, icon: Icon, label, color, angle }) => (
+          <button
+            key={path}
+            className="module-orbit-item hover-lift press-scale"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate(path);
+            }}
+            style={{
+              '--angle': `${angle}deg`,
+              '--color': color
+            }}
+            aria-label={label}
           >
-            <div className="module-orbit__icon" style={{ color }}>
-              <Icon size={22} strokeWidth={1.6} />
+            <div className="module-orbit-item__glow" style={{ background: color }} />
+            <div className="module-orbit-item__body">
+              <Icon size={22} strokeWidth={1.8} className="module-orbit-item__icon" />
             </div>
-            <div className="module-orbit__info">
-              <span className="module-orbit__label">{label}</span>
-              <span className="module-orbit__desc">{description}</span>
-            </div>
-          </Card>
-        </motion.div>
-      ))}
-    </motion.div>
+            <span className="module-orbit-item__label">{label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

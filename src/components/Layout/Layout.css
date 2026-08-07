@@ -6,26 +6,27 @@
 
 .app-layout__content {
   flex: 1;
-  margin-left: var(--width-sidebar);
   padding: var(--space-8) var(--space-10);
+  padding-bottom: calc(var(--space-10) + 80px); /* space for CommandBar */
   min-height: 100vh;
   max-width: 100%;
   overflow-x: hidden;
-  transition: margin-left var(--duration-normal) var(--ease-out-expo);
+  display: flex;
+  flex-direction: column;
 }
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .app-layout__content {
-    margin-left: 0;
     padding: var(--space-6) var(--space-4);
-    padding-bottom: calc(64px + var(--space-6)); /* space for bottom nav */
+    padding-bottom: calc(var(--space-6) + 80px);
   }
 }
 
 @media (min-width: 1400px) {
   .app-layout__content {
     padding: var(--space-10) var(--space-16);
+    padding-bottom: calc(var(--space-10) + 80px);
   }
 }
 
@@ -38,7 +39,6 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-8);
-  background: var(--bg-app);
   position: relative;
   overflow: hidden;
 }
@@ -50,14 +50,12 @@
   background: radial-gradient(
     ellipse at center,
     transparent 0%,
-    var(--bg-app) 70%
+    rgba(var(--shadow-color), 0.15) 70%
   );
   pointer-events: none;
+  z-index: 1;
 }
 
-.focus-layout__exit {
-  position: absolute;
-  top: var(--space-6);
-  left: var(--space-6);
-  z-index: 10;
+.focus-layout > * {
+  z-index: 2;
 }

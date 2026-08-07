@@ -1,0 +1,230 @@
+/* ============================================================
+   GRADUATION
+   ============================================================ */
+
+.graduation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.graduation__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.graduation__title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-tight);
+}
+
+.graduation__subtitle {
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  margin-top: var(--space-2);
+}
+
+.graduation__layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ── Sidebar (Progress) ── */
+.graduation__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  position: sticky;
+  top: calc(var(--space-8) + 64px);
+}
+
+.graduation__progress-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-6);
+}
+
+.graduation__progress-ring-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.graduation__progress-text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.graduation__progress-text .value {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.graduation__progress-text .label {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+}
+
+.graduation__stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.graduation__stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.graduation__stat:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.graduation__stat .label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.graduation__stat .value {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.graduation__ai-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: rgba(var(--primary-rgb), 0.05);
+  border-color: rgba(var(--primary-rgb), 0.1);
+}
+
+.graduation__ai-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--primary-500);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.graduation__ai-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* ── Curriculum Grid ── */
+.graduation__semesters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.graduation__semester {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.graduation__semester-title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.graduation__subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.graduation__subject {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.graduation__subject-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.graduation__subject-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.graduation__subject-info .name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.graduation__subject-info .meta {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+/* Status variants */
+.graduation__subject--completed {
+  background: rgba(var(--success-rgb, 72, 133, 104), 0.1);
+  border-color: rgba(var(--success-rgb, 72, 133, 104), 0.3);
+}
+.graduation__subject--completed .graduation__subject-icon {
+  color: var(--color-success);
+  background: rgba(var(--success-rgb, 72, 133, 104), 0.15);
+}
+
+.graduation__subject--in-progress {
+  background: rgba(var(--primary-rgb), 0.05);
+  border-color: rgba(var(--primary-rgb), 0.2);
+}
+.graduation__subject--in-progress .graduation__subject-icon {
+  color: var(--primary-500);
+  background: rgba(var(--primary-rgb), 0.1);
+}
+
+.graduation__subject--pending .graduation__subject-icon {
+  color: var(--text-tertiary);
+  background: var(--bg-hover);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .graduation__layout {
+    grid-template-columns: 1fr;
+  }
+  .graduation__sidebar {
+    position: static;
+  }
+}

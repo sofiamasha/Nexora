@@ -1,0 +1,159 @@
+/* ============================================================
+   COMMAND BAR
+   Barra de navegação flutuante premium
+   ============================================================ */
+
+.command-bar-wrapper {
+  position: fixed;
+  bottom: var(--space-6);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 100;
+  pointer-events: none; /* Let clicks pass through outside the bar */
+}
+
+.command-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--border-subtle);
+  transition: background var(--theme-transition), border var(--theme-transition);
+}
+
+.command-bar__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.command-bar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+  z-index: 1;
+}
+
+.command-bar__item:hover {
+  color: var(--text-primary);
+}
+
+.command-bar__item--active {
+  color: var(--primary-500);
+}
+
+[data-time="night"] .command-bar__item--active {
+  color: var(--text-primary);
+}
+
+.command-bar__icon {
+  position: relative;
+  z-index: 2;
+}
+
+.command-bar__active-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-hover);
+  border-radius: var(--radius-full);
+  z-index: 0;
+}
+
+[data-time="night"] .command-bar__active-bg {
+  background: var(--primary-600);
+  box-shadow: var(--shadow-glow-primary);
+}
+
+/* ── Tooltips ── */
+.command-bar__tooltip {
+  position: absolute;
+  bottom: calc(100% + var(--space-3));
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: var(--space-1) var(--space-3);
+  background: var(--neutral-850);
+  color: var(--text-inverse);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--duration-fast) var(--ease-out-expo);
+  box-shadow: var(--shadow-md);
+}
+
+[data-time="night"] .command-bar__tooltip {
+  background: var(--neutral-150);
+  color: var(--neutral-900);
+}
+
+.command-bar__item:hover .command-bar__tooltip,
+.command-bar__focus-btn:hover .command-bar__tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Central Focus Button ── */
+.command-bar__center {
+  padding: 0 var(--space-2);
+}
+
+.command-bar__focus-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--primary-500);
+  color: white;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.command-bar__focus-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-full);
+  background: var(--primary-400);
+  filter: blur(8px);
+  opacity: 0.5;
+  z-index: -1;
+  transition: opacity var(--duration-fast);
+}
+
+.command-bar__focus-btn:hover .command-bar__focus-glow {
+  opacity: 0.8;
+}
+
+/* ── Divider ── */
+.command-bar__divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-default);
+  margin: 0 var(--space-2);
+}
+
+/* ── Secondary Group ── */
+.command-bar__secondary .command-bar__item {
+  width: 40px;
+  height: 40px;
+}

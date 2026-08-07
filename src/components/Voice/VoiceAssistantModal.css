@@ -1,0 +1,305 @@
+/* ============================================================
+   VOICE ASSISTANT MODAL
+   ============================================================ */
+
+.voice-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.voice-modal {
+  width: 100%;
+  max-width: 520px;
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  box-shadow: var(--shadow-xl), 0 0 60px rgba(var(--primary-rgb), 0.25);
+}
+
+/* ── Header ── */
+.voice-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.voice-modal__title-tag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--primary-400);
+  background: rgba(var(--primary-rgb), 0.1);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+}
+
+.voice-modal__sparkle {
+  animation: pulse 2s infinite;
+}
+
+.voice-modal__header-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.voice-modal__icon-btn {
+  background: var(--bg-hover);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.voice-modal__icon-btn:hover {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+/* ── Holographic Orb ── */
+.voice-modal__orb-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+}
+
+.voice-orb {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-orb__core {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 0 30px rgba(var(--primary-rgb), 0.5);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.voice-orb.speaking .voice-orb__core {
+  animation: pulse-speaking 1s infinite alternate;
+  background: linear-gradient(135deg, var(--accent-500), var(--primary-500));
+}
+
+.voice-orb.listening .voice-orb__core {
+  animation: pulse-listening 0.8s infinite alternate;
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+}
+
+.voice-orb__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--primary-400);
+  opacity: 0.3;
+}
+
+.voice-orb__ring--1 {
+  inset: -10px;
+  animation: spin-slow 10s linear infinite;
+}
+
+.voice-orb__ring--2 {
+  inset: -22px;
+  border-dasharray: 4 4;
+  animation: spin-slow 15s linear infinite reverse;
+}
+
+/* ── Waveform Equalizer ── */
+.voice-modal__waves {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+}
+
+.voice-bar {
+  width: 4px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--primary-400);
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.voice-bar.active {
+  opacity: 1;
+  animation: bar-equalizer 0.6s ease-in-out infinite alternate;
+}
+
+.voice-modal__status {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+}
+
+/* ── Response Box ── */
+.voice-modal__chat-box {
+  background: var(--bg-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.voice-modal__user-query {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--primary-400);
+  font-style: italic;
+}
+
+.voice-modal__ai-response {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-primary);
+}
+
+/* ── Quick Prompts ── */
+.voice-modal__prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.voice-modal__prompt-btn {
+  padding: var(--space-2) var(--space-3);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.voice-modal__prompt-btn:hover {
+  background: var(--primary-500);
+  border-color: var(--primary-500);
+  color: white;
+}
+
+/* ── Controls ── */
+.voice-modal__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.voice-modal__mic-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-500);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.4);
+  flex-shrink: 0;
+  transition: all var(--duration-fast);
+}
+
+.voice-modal__mic-btn.listening {
+  background: #ff4757;
+  box-shadow: 0 0 30px rgba(255, 71, 87, 0.6);
+  animation: pulse-listening 1s infinite alternate;
+}
+
+.voice-modal__input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+}
+
+.voice-modal__input-wrap input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.voice-modal__send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary-500);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.voice-modal__send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Keyframes ── */
+@keyframes bar-equalizer {
+  0% { height: 4px; }
+  100% { height: 20px; }
+}
+
+@keyframes pulse-speaking {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes pulse-listening {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.12); }
+}
+
+@keyframes spin-slow {
+  100% { transform: rotate(360deg); }
+}

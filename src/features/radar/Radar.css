@@ -1,0 +1,167 @@
+/* ============================================================
+   RADAR
+   ============================================================ */
+
+.radar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.radar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.radar__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.radar__icon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(var(--primary-rgb), 0.1);
+  color: var(--primary-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar__pulse {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-500);
+  opacity: 0;
+}
+
+.radar__pulse--active {
+  animation: radar-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.radar__title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-tight);
+}
+
+.radar__subtitle {
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  margin-top: var(--space-2);
+}
+
+.radar__scanning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  height: 400px;
+  color: var(--text-secondary);
+}
+
+.radar__scanner-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px dashed rgba(var(--primary-rgb), 0.5);
+  animation: spin 4s linear infinite;
+}
+
+.radar__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: var(--space-6);
+}
+
+/* Radar Items */
+.radar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.radar-item__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.radar-item__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.radar-item__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.radar-item__message {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* Variants */
+.radar-item--critical .radar-item__icon-wrap {
+  background: rgba(var(--error-rgb, 220, 38, 38), 0.1);
+  color: var(--color-error);
+}
+.radar-item--critical {
+  border-color: rgba(var(--error-rgb, 220, 38, 38), 0.3);
+}
+
+.radar-item--warning .radar-item__icon-wrap {
+  background: rgba(var(--warning-rgb, 217, 119, 6), 0.1);
+  color: var(--color-warning);
+}
+.radar-item--warning {
+  border-color: rgba(var(--warning-rgb, 217, 119, 6), 0.3);
+}
+
+.radar-item--info .radar-item__icon-wrap,
+.radar-item--opportunity .radar-item__icon-wrap {
+  background: rgba(var(--primary-rgb), 0.1);
+  color: var(--primary-500);
+}
+.radar-item--info, .radar-item--opportunity {
+  border-color: rgba(var(--primary-rgb), 0.2);
+}
+
+.radar__empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+@keyframes radar-ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}

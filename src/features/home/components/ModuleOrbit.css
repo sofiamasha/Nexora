@@ -1,57 +1,183 @@
-.module-orbit {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4);
-  max-width: 560px;
+/* ============================================================
+   MODULE ORBIT — Órbita Planetária Serena (Calma & Elegante)
+   ============================================================ */
+
+.module-orbit-space {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 520px;
+  height: 520px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Track lines */
+.module-orbit-tracks {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.module-orbit__card {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  min-height: 72px;
+.orbit-track {
+  fill: none;
+  stroke: var(--glass-border);
+  stroke-dasharray: 4 6;
+  opacity: 0.4;
+  transition: opacity var(--theme-transition);
 }
 
-.module-orbit__icon {
-  width: 44px;
-  height: 44px;
+.orbit-track--outer {
+  stroke-width: 1.5px;
+}
+
+.orbit-track--inner {
+  stroke-width: 1px;
+  opacity: 0.2;
+}
+
+/* ── Serene Entry & Slow Breathing Movement ── */
+.module-orbit-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  /* 
+   * 1st phase: smooth entry decelerating rotation (3s)
+   * 2nd phase: subtle, calm breathing float (14s)
+   */
+  animation: 
+    orbit-entry-decelerate 3s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    orbit-calm-breathe 14s ease-in-out 3s infinite alternate;
+  transform-origin: center center;
+}
+
+.module-orbit-space.hovered .module-orbit-ring {
+  animation-play-state: paused;
+}
+
+.module-orbit-item {
+  --radius: 220px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--radius) * -1));
+  
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-lg);
-  background: var(--bg-hover);
-  flex-shrink: 0;
-  transition: transform var(--duration-normal) var(--ease-spring);
+  color: var(--color);
+  pointer-events: auto;
+  cursor: pointer;
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease, border-color 0.3s ease;
 }
 
-.module-orbit__card:hover .module-orbit__icon {
-  transform: scale(1.08);
+.module-orbit-item__glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  filter: blur(10px);
+  opacity: 0.2;
+  transition: opacity 0.3s ease;
+  z-index: 0;
 }
 
-.module-orbit__info {
+.module-orbit-item__body {
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
+  align-items: center;
+  justify-content: center;
 }
 
-.module-orbit__label {
-  font-size: var(--text-sm);
+.module-orbit-item:hover {
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--radius) * -1)) scale(1.2);
+  box-shadow: 0 0 30px var(--color);
+  border-color: var(--color);
+  z-index: 30;
+}
+
+.module-orbit-item:hover .module-orbit-item__glow {
+  opacity: 0.8;
+}
+
+/* Label counter-rotates and displays on hover or focus */
+.module-orbit-item__label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   color: var(--text-primary);
-  letter-spacing: var(--tracking-tight);
+  background: var(--glass-bg-elevated);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-border);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: var(--shadow-md);
 }
 
-.module-orbit__desc {
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
-  line-height: var(--leading-normal);
+.module-orbit-item:hover .module-orbit-item__label {
+  opacity: 1;
+}
+
+/* ── Serene Keyframes ── */
+@keyframes orbit-entry-decelerate {
+  0% {
+    transform: rotate(-120deg) scale(0.85);
+    opacity: 0;
+  }
+  70% {
+    transform: rotate(10deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes orbit-calm-breathe {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(1.5deg) scale(1.008);
+  }
+  100% {
+    transform: rotate(-1.5deg) scale(0.995);
+  }
 }
 
 /* ── Responsive ── */
-@media (max-width: 600px) {
-  .module-orbit {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  .module-orbit-space {
+    width: 340px;
+    height: 340px;
+  }
+  .module-orbit-item {
+    --radius: 145px;
+    width: 48px;
+    height: 48px;
+  }
+  .module-orbit-item__icon {
+    width: 18px;
+    height: 18px;
   }
 }
